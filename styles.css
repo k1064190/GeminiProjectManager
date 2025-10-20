@@ -1,0 +1,496 @@
+.gemini-projects {
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 8px 0;
+}
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.projects-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8eaed;
+}
+
+.project-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e8eaed;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.project-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+}
+
+.project-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.project-item.active {
+  background: rgba(138, 180, 248, 0.15);
+  border-color: rgba(138, 180, 248, 0.3);
+}
+
+.project-name {
+  font-size: 14px;
+  color: #e8eaed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-chats {
+  display: none;
+}
+
+.gemini-project-detail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.gemini-project-detail {
+  background: #202124;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #e8eaed;
+  font-weight: 500;
+}
+
+.detail-close-btn {
+  background: transparent;
+  border: none;
+  color: #9aa0a6;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.detail-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e8eaed;
+}
+
+.detail-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.detail-section {
+  margin-bottom: 24px;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section h3 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9aa0a6;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header h3 {
+  margin: 0;
+}
+
+.system-prompt-display {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  color: #e8eaed;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.detail-new-chat-btn {
+  background: #8ab4f8;
+  color: #202124;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.detail-new-chat-btn:hover {
+  background: #a8c7fa;
+}
+
+.chats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.empty-state {
+  padding: 24px;
+  text-align: center;
+  color: #9aa0a6;
+  font-size: 13px;
+}
+
+.detail-chat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.detail-chat-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.detail-chat-item .chat-title {
+  flex: 1;
+  font-size: 14px;
+  color: #e8eaed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-remove-btn {
+  background: transparent;
+  border: none;
+  color: #9aa0a6;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+  opacity: 0;
+  line-height: 1;
+}
+
+.detail-chat-item:hover .chat-remove-btn {
+  opacity: 1;
+}
+
+.chat-remove-btn:hover {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+.detail-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-footer button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.detail-edit-btn {
+  background: transparent;
+  color: #8ab4f8;
+  border: 1px solid rgba(138, 180, 248, 0.4);
+}
+
+.detail-edit-btn:hover {
+  background: rgba(138, 180, 248, 0.1);
+}
+
+.detail-delete-btn {
+  background: transparent;
+  color: #f44336;
+  border: 1px solid rgba(244, 67, 54, 0.4);
+}
+
+.detail-delete-btn:hover {
+  background: rgba(244, 67, 54, 0.1);
+}
+
+.chats-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9aa0a6;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gemini-project-dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.gemini-project-dialog {
+  background: #202124;
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gemini-project-dialog h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: #e8eaed;
+  font-weight: 500;
+}
+
+.dialog-field {
+  margin-bottom: 16px;
+}
+
+.dialog-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #9aa0a6;
+  font-weight: 500;
+}
+
+.dialog-field input,
+.dialog-field textarea {
+  width: 100%;
+  background: #2d2e30;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #e8eaed;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.dialog-field input:focus,
+.dialog-field textarea:focus {
+  outline: none;
+  border-color: rgba(138, 180, 248, 0.6);
+}
+
+.dialog-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dialog-actions button {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.dialog-cancel-btn {
+  background: transparent;
+  color: #9aa0a6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dialog-cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8eaed;
+}
+
+.dialog-save-btn {
+  background: #8ab4f8;
+  color: #202124;
+}
+
+.dialog-save-btn:hover {
+  background: #a8c7fa;
+}
+
+@media (prefers-color-scheme: light) {
+  .gemini-projects {
+    border-top-color: rgba(0, 0, 0, 0.1);
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .projects-header h3 {
+    color: #202124;
+  }
+
+  .project-btn {
+    color: #202124;
+    border-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .project-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .project-item {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .project-item:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .project-name {
+    color: #202124;
+  }
+
+  .gemini-project-dialog,
+  .gemini-project-detail {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .gemini-project-dialog h2,
+  .detail-header h2 {
+    color: #202124;
+  }
+
+  .dialog-field input,
+  .dialog-field textarea {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #202124;
+  }
+
+  .system-prompt-display {
+    background: #f8f9fa;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #202124;
+  }
+
+  .detail-chat-item {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .detail-chat-item:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+
+  .detail-chat-item .chat-title {
+    color: #202124;
+  }
+
+  .detail-section h3,
+  .detail-close-btn,
+  .chat-remove-btn,
+  .empty-state {
+    color: #5f6368;
+  }
+
+  .detail-close-btn:hover {
+    color: #202124;
+  }
+}

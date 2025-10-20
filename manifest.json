@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Project Manager",
+  "version": "1.0.0",
+  "description": "Add project management with system prompts to Google Gemini",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["storage.js", "ui.js", "autoType.js", "urlMonitor.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.svg",
+    "48": "icons/icon48.svg",
+    "128": "icons/icon128.svg"
+  }
+}

@@ -1,0 +1,23 @@
+# Node modules
+node_modules/
+
+# Dependencies
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Development/Testing scripts
+inspect_*.js
+test_*.js
+
+# Logs
+*.log
+npm-debug.log*
